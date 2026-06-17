@@ -131,5 +131,4 @@ npm run dev
 ```
 
 Para detalhes de cada parte: [backend/README.md](backend/README.md) ·
-[frontend/README.md](frontend/README.md). Para continuar o desenvolvimento (ou
-para outro agente de IA assumir): [context.md](context.md).
+[frontend/README.md](frontend/README.md).
