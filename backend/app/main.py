@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from . import config
 from .backup import BackupScheduler
@@ -63,3 +65,11 @@ app.include_router(reports.router)
 @app.get("/health", tags=["health"])
 def health():
     return {"status": "ok", "service": "cantinacamp", "version": "1.0.0"}
+
+
+# Serve o frontend buildado (frontend/dist), se existir. Assim um unico servidor
+# (porta 8000) entrega API + interface, e os outros quiosques so abrem a URL.
+# Deve ser o ULTIMO mount (catch-all "/"), para nao engolir as rotas da API.
+_DIST = Path(config.BASE_DIR).parent / "frontend" / "dist"
+if _DIST.is_dir():
+    app.mount("/", StaticFiles(directory=str(_DIST), html=True), name="frontend")

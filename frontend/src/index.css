@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* ====== Tema "Acampamento" ====== */
+@theme {
+  /* Verde floresta (cor primaria) */
+  --color-camp-50:  #eef6f0;
+  --color-camp-100: #d6ecdc;
+  --color-camp-200: #b0d9bd;
+  --color-camp-300: #82c098;
+  --color-camp-400: #51a273;
+  --color-camp-500: #348559;
+  --color-camp-600: #256a47;
+  --color-camp-700: #1f543a;
+  --color-camp-800: #1a4430;
+  --color-camp-900: #143626;
+
+  /* Laranja fogueira (acento) */
+  --color-ember-50:  #fff6e9;
+  --color-ember-100: #ffe9c7;
+  --color-ember-200: #fdd28a;
+  --color-ember-300: #fbb84f;
+  --color-ember-400: #f59e0b;
+  --color-ember-500: #e07a06;
+  --color-ember-600: #bd5a09;
+
+  /* Areia / madeira (fundos quentes) */
+  --color-sand-50:  #faf7f0;
+  --color-sand-100: #f3ecdd;
+  --color-sand-200: #e7dcc4;
+  --color-sand-300: #d8c8a6;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-sand-50);
+  /* textura sutil de "tendas/montanhas" no fundo */
+  background-image:
+    radial-gradient(circle at 12% 0%, #ffffff 0, transparent 40%),
+    radial-gradient(circle at 88% 8%, #f0ead9 0, transparent 35%);
+  color: #243029;
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar discreta */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #cdbfa3; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #b8a684; background-clip: content-box; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop { animation: pop-in .18s ease-out; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-toast { animation: toast-in .2s ease-out; }
+
+/* Impressao limpa do relatorio de encerramento */
+@media print {
+  header { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; max-width: none !important; }
+}
